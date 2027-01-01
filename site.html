@@ -606,5 +606,12 @@ footer{background:var(--navy);color:#c4d6e6}
   });
 })();
 </script>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('nav.main a[href^="#"]'));var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+function setActive(id){links.forEach(function(a){a.classList.toggle('active',a===map[id])})}
+var secs=['top','services','doctors','contact'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+function onScroll(){var y=window.scrollY+window.innerHeight*0.35;var cur='top';secs.forEach(function(sec){if(sec.offsetTop<=y)cur=sec.id});setActive(cur)}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();})();
+</script>
 </body>
 </html>
